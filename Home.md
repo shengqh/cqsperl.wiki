@@ -1,6 +1,6 @@
-# CQSPerl 
+# cqsperl 
 
-CQSPerl is a library including predefined pipelines for RNASeq, smallRNASeq and ExomeSeq for CQS user in ACCRE. It is based on ngsperl framework and can be extended very easily.
+cqsperl is a library including predefined pipelines for RNASeq and smallRNASeq for CQS users in ACCRE. It is based on ngsperl framework and can be extended to other pipelines very easily.
 
 In order to use ngsperl and cqstools library, and neccessory tools in ACCRE, you need to add following line into your .bashrc file:
 ```
@@ -10,6 +10,7 @@ source /home/shengq2/local/bin/path.txt
 # RNASeq 
 
 We provide four functions for predefined databases:
+
 * performRNASeq_gencode_hg19
 * performRNASeq_gatk_b37
 * performRNASeq_gencode_mm10
