@@ -14,7 +14,7 @@ tar -xzvf bzip2-1.0.6.tar.gz
 cd bzip2-1.0.6
 make -f Makefile-libbz2_so
 make clean
-#before make, change "CC=gcc" to "CC=gcc -fPIC" in Makefile
+sed -i 's/CC=gcc/CC=gcc -fPIC/g' Makefile
 make 
 make install PREFIX=/scratch/cqs/shengq2/local 
 ```
