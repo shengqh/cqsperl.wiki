@@ -14,6 +14,11 @@ lftp Vickers_3385@shredder.file.vumc.org
 mget *
 ```
 
+mget can't download folders. Can also use mirror instead.
+```
+mirror
+```
+
 # quit lftp
 ```
 quit
