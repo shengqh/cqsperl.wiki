@@ -1,0 +1,1 @@
+bbcp -z shengq2@cqs3.accre.vanderbilt.edu:/scratch/cqs/softwares/bbcp a
