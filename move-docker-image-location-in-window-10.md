@@ -7,4 +7,7 @@ Right click on the correct virtual machine (Mine is called MobyLinuxVM)
 Select “Turn off” (If it is running)
 Right click on it again and select “Move”
 Follow the prompts
+
+in docker desktop context menu --> settings --> Advanced --> Disk image location,
+before restarting otherwise it creates one again in C: drive.
 ```
