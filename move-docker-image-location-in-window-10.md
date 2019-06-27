@@ -11,3 +11,5 @@ Follow the prompts
 in docker desktop context menu --> settings --> Advanced --> Disk image location,
 before restarting otherwise it creates one again in C: drive.
 ```
+
+If you have issue with setting disk image location in docker desktop, move the old image to other place, change disk image location, close docker desktop, move the old image back, restart docker desktop.
