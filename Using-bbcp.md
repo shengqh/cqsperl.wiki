@@ -1,6 +1,6 @@
 pull data from accre to local
 ```
-bbcp -z shengq2@cqs3.accre.vanderbilt.edu:/scratch/cqs/softwares/bbcp bbcp
+bbcp -z shengq2@cqs3.accre.vanderbilt.edu:/scratch/cqs/softwares/singularity/cqs-rnaseq.simg cqs-rnaseq.simg
 ```
 
 push data from local to accre
