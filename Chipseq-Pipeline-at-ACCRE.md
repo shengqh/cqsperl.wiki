@@ -22,13 +22,18 @@ tail ~/.bashrc
 
 # Download data from VANTAGE
 
-Assume you get username (Brown_1111) and password (#FAKE_PASSWORD) from VANTAGE and want to store your data into folder /scratch/jbrown_lab/data/1111:
+Assume you get username (Brown_1111) and password (#FAKE_PASSWORD) from VANTAGE and want to store your data into folder /scratch/jbrown_lab/data/3808:
 ```
-mkdir /scratch/jbrown_lab/data/1111
-cd /scratch/jbrown_lab/data/1111
-lftp Brown_1111@shredder.file.vumc.org
+cd /scratch/jbrown_lab/data
+mkdir 3808
+cd 3808
+lftp Brown_3808@shredder.file.vumc.org
 ```
-Once you input the password and login into ftp server successfully, download multiple files by
+Once you input the password and login into ftp server successfully, you can list the files in folder by
+```
+ls
+```
+and download all files by
 ```
 mget *
 ```
