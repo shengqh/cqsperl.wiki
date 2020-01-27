@@ -9,7 +9,5 @@ oldpkgs=installed.packages(lib.loc="/scratch/cqs/shengq2/Rlibrary_old")
 
 3)通过BioConductor安装新包到新的目录下
 ```
-source("http://bioconductor.org/biocLite.R")
-biocLite(lib="/scratch/cqs/shengq2/Rlibrary")
-biocLite(rownames(oldpkgs),lib="/scratch/cqs/shengq2/Rlibrary")
+BiocManager::install(rownames(oldpkgs),lib="/scratch/cqs/shengq2/Rlibrary")
 ```
