@@ -1,7 +1,6 @@
 # set lftp option to ignore the "Certificate verification: Not trusted" error
 ```
-vi ~/.lftprc
-set ssl:verify-certificate false #add this line
+echo "set ssl:verify-certificate false ">> ~/.lftprc
 ```
 
 # connect vantage server and input the password (assume username is Vickers_3385)
