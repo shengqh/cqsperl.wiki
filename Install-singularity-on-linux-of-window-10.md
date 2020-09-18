@@ -1,10 +1,10 @@
 Four libraries are required to install singularity.
 
 ```
-sudo apt-get install autotools-dev
-sudo apt-get install automake
-sudo apt-get install libtool
-sudo apt-get install libarchive-dev
+sudo apt-get install -y autotools-dev
+sudo apt-get install -y automake
+sudo apt-get install -y libtool
+sudo apt-get install -y libarchive-dev
 ```
 
 Install signularity from source:
