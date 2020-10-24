@@ -14,3 +14,5 @@ You may have a look at each example in [examples](https://github.com/shengqh/cqs
 [RNAseq](https://github.com/shengqh/cqsperl/blob/master/examples/20200619_RNAseq_gencode_hg19.pl)
 
 [smRNAseq](https://github.com/shengqh/cqsperl/blob/master/examples/20200625_smallRNAseq.pl)
+
+[Chipseq](Chipseq-Pipeline-at-ACCRE.md) 

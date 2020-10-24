@@ -1,1 +1,0 @@
-zcat IP_WT.fastq.gz | paste - - - - | cut -f 1,2 | sed 's/^@/>/' | tr "\t" "\n" > file.fa

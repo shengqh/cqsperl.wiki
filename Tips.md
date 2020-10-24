@@ -1,5 +1,37 @@
 # Table of Contents
 
+- [Table of Contents](#table-of-contents)
+- [Cloud](#cloud)
+  - [GCP wdl failed: validating pipeline: zones and regions cannot be specified together](#gcp-wdl-failed-validating-pipeline-zones-and-regions-cannot-be-specified-together)
+- [Visualization](#visualization)
+  - [Add labels to combined ggplot2 images](#add-labels-to-combined-ggplot2-images)
+- [Linux](#linux)
+  - [Use dynamic location of perl/python](#use-dynamic-location-of-perlpython)
+  - [Use lftp to download VANTAGE data](#use-lftp-to-download-vantage-data)
+  - [Share folder to another people](#share-folder-to-another-people)
+  - [cd into a directory with this name "-2" (starting with the hyphen)](#cd-into-a-directory-with-this-name--2-starting-with-the-hyphen)
+  - ['PosixPath' object has no attribute 'read_text'](#posixpath-object-has-no-attribute-read_text)
+- [Bioinformatics](#bioinformatics)
+  - [Download public SRA data](#download-public-sra-data)
+  - [Fastq-dump error on restricted SRA files](#fastq-dump-error-on-restricted-sra-files)
+  - [Use gsea command line in windows](#use-gsea-command-line-in-windows)
+  - [One line for fastq to fasta](#one-line-for-fastq-to-fasta)
+- [Container](#container)
+  - [Move docker image location in window 10](#move-docker-image-location-in-window-10)
+  - [Install singularity in WSL](#install-singularity-in-wsl)
+  - [Install docker in WSL](#install-docker-in-wsl)
+- [R](#r)
+  - [Upgrade packages after install new R](#upgrade-packages-after-install-new-r)
+  - [Install R into local folder](#install-r-into-local-folder)
+- [WSL](#wsl)
+  - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
+  - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
+  - [Mount windows network drives in WSL](#mount-windows-network-drives-in-wsl)
+
+<hr>
+
+# Cloud
+
 ## GCP wdl failed: validating pipeline: zones and regions cannot be specified together
 
 Running wdl failed:
@@ -10,4 +42,361 @@ https://github.com/google/deepvariant/issues/96
 
 ```bash
 gcloud config set compute/region ""
-`
+```
+
+<hr>
+
+# Visualization
+
+## Add labels to combined ggplot2 images
+
+```R
+grid.arrange(g2a, g2b, g2c, g2d, nrow = 2)
+grid.text(label = c("A","B","C", "D"), 
+          x = c(0.004, 0.5004, 0.004, 0.5004),
+          y = c(0.97, 0.97, 0.47, 0.47), 
+          just = c(0,0), 
+          gp = gpar(col = "black", cex = 3, fontface = "bold", fontfamily = "serif"))
+```
+
+<hr>
+
+# Linux
+
+## Use dynamic location of perl/python
+
+After module load perl, the actual perl location may not be /usr/bin/perl. The script with following header may not work well.
+
+```bash
+#!/usr/bin/perl
+```
+
+We can replace it with following line to force it to use actual perl.
+
+```bash
+#!/usr/bin/env perl
+```
+
+<hr>
+
+## Use lftp to download VANTAGE data
+
+Set lftp option to ignore the "Certificate verification: Not trusted" error
+
+```bash
+echo "set ssl:verify-certificate false ">> ~/.lftprc
+```
+
+Connect vantage server and input the password (assume username is Vickers_3385)
+
+```bash
+lftp Vickers_3385@shredder.file.vumc.org
+```
+
+Download files
+
+```bash
+mget *
+```
+
+mget can't download folders. Can also use mirror instead.
+
+```bash
+mirror
+```
+
+Quit lftp
+```bash
+quit
+```
+
+<hr>
+
+## Share folder to another people
+
+```bash
+setfacl -m u:zhaos:rwx test_permission/
+
+getfacl test_permission/
+
+setfacl -R -m g:test_group:rwx test_permission/
+
+getfacl test_permission/
+```
+
+<hr>
+
+## cd into a directory with this name "-2" (starting with the hyphen)
+
+https://serverfault.com/questions/462739/how-to-cd-into-a-directory-with-this-name-2-starting-with-the-hyphen
+
+```bash
+cd -- -2
+```
+
+<hr>
+
+## 'PosixPath' object has no attribute 'read_text'
+
+When I tried to run caper to perform encode pipeline, it threw exception:
+
+AttributeError: 'PosixPath' object has no attribute 'read_text'
+
+After some research, I believed that I installed wrong pathlib library in my own python 3.7 library folder. Using default pathlib library should be enough. So, I uninstalled the pathlib and everything went fine.
+
+```bash
+pip3 uninstall pathlib
+```
+
+# Bioinformatics
+
+## Download public SRA data
+
+Visit following website to get download scripts and run it at ACCRE.
+
+https://ewels.github.io/sra-explorer/
+
+<hr>
+
+## Fastq-dump error on restricted SRA files 
+
+If you set /scratch/cqs/shengq2/jennifer/data as root and download the restricted SRA file to subfolder sra using prefetch, you have to perform fastq-dump under the root folder. Otherwise, fastq-dump will throw exception: the path cannot be opened as database or table.
+
+```bash
+my $config = performRNASeq_gatk_b37( $def, 0 );
+
+#since we are working with restricted data, we have to perform fastq-dump inside of project root folder. 
+#here the root folder is /scratch/cqs/shengq2/jennifer/data
+$config->{sra2fastq}{target_dir} = "/scratch/cqs/shengq2/jennifer/data/sra2fastq";
+
+performConfig($config);
+```
+
+<hr>
+
+## Use gsea command line in windows
+
+* Download gsea from https://www.gsea-msigdb.org/gsea/index.jsp
+* Choose "GSEA v4.0.3 for Windows", download and install to folder such as C:\tools\GSEA_4.0.3
+* Add C:\tools\GSEA_4.0.3 into your PATH
+
+* **REMOVE "start" from gsea-cli.bat**, the result should be look like:
+
+```bash
+%JAVA_CMD% -showversion --module-path=%BatchPath%\modules
+```
+
+rather than
+
+```bash
+start %JAVA_CMD% -showversion --module-path=%BatchPath%\modules
+```
+
+* If you are using RStudio to call GSEA, since the path has been changed, you will need to **RESTART RStudio**.
+
+<hr>
+
+## One line for fastq to fasta
+
+```bash
+zcat IP_WT.fastq.gz | paste - - - - | cut -f 1,2 | sed 's/^@/>/' | tr "\t" "\n" > file.fa
+```
+
+<hr>
+
+# Container
+
+<hr>
+
+## Move docker image location in window 10
+
+In Windows 10,
+```
+Stop docker etc
+Type “Hyper-V Manager” in task-bar search box and run it.
+Select your PC in the left hand pane (Mine is called DESKTOP-CBP**)
+Right click on the correct virtual machine (Mine is called MobyLinuxVM)
+Select “Turn off” (If it is running)
+Right click on it again and select “Move”
+Follow the prompts
+
+in docker desktop context menu --> settings --> Advanced --> Disk image location,
+before restarting otherwise it creates one again in C: drive.
+```
+
+If you have issue with setting disk image location in docker desktop, move the old image to other place, change disk image location, close docker desktop, move the old image back, restart docker desktop.
+
+<hr>
+
+## Install singularity in WSL
+
+Four libraries are required to install singularity.
+
+```
+sudo apt-get install -y autotools-dev
+sudo apt-get install -y automake
+sudo apt-get install -y libtool
+sudo apt-get install -y libarchive-dev
+```
+
+Install signularity from source:
+
+```
+git clone https://github.com/sylabs/singularity.git
+cd singularity
+git fetch --all
+git checkout 2.6.1
+./autogen.sh
+./configure --prefix=/usr/local
+make
+sudo make install
+```
+
+<hr>
+
+## Install docker in WSL
+
+Install wsl:
+
+https://docs.microsoft.com/en-us/windows/wsl/install-win10
+
+Install docker:
+
+https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly
+
+In wsl, run command before you push docker image to docker hub.
+
+```
+docker login
+```
+
+<hr>
+
+# R
+
+## Upgrade packages after install new R
+
+* Rename old library folder to Rlibrary_old
+
+* List all packaged installed 
+```R
+oldpkgs=installed.packages(lib.loc="/scratch/cqs/shengq2/Rlibrary_old")
+```
+
+* Install new packages to new folder by BioConductor
+```R
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install(rownames(oldpkgs),lib="/scratch/cqs/shengq2/Rlibrary")
+```
+
+<hr>
+
+## Install R into local folder
+
+* Make sure a few packages are available. In our cluster system, I load them by:
+
+```bash
+module load X11/.20160819
+module load cairo/.1.14.6
+module load Pango/.1.40.3
+```
+
+* Install bzip2 from source:
+
+```bash
+wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+tar -xzvf bzip2-1.0.6.tar.gz
+cd bzip2-1.0.6
+make -f Makefile-libbz2_so
+make clean
+sed -i 's/CC=gcc/CC=gcc -fPIC/g' Makefile
+make 
+make install PREFIX=/scratch/cqs/shengq2/local 
+```
+
+* Install pcre
+```bash
+wget https://ftp.pcre.org/pub/pcre/pcre-8.40.tar.gz
+tar -xzvf pcre-8.40.tar.gz
+cd pcre-8.40
+./configure  --prefix=/scratch/cqs/shengq2/local  --enable-utf8
+make -j3
+make install
+```
+
+* Prepare R
+```bash
+RVER="3.5.0"
+wget https://cloud.r-project.org/src/base/R-3/R-${RVER}.tar.gz
+tar -xzvf  R-${RVER}.tar.gz
+cd R-${RVER}
+./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/scratch/cqs/shengq2/R-${RVER} LDFLAGS="-L/scratch/cqs/shengq2/local/lib -fPIC"
+```
+
+The key is to include LDFLAGS="-L/scratch/cqs/shengq2/local/lib -fPIC", otherwise it will be failed:
+```bash
+checking if bzip2 version >= 1.0.6... no
+checking whether bzip2 support suffices... configure: error: bzip2 library and headers are required
+```
+
+* Compile and intall R
+```bash
+make
+make install
+```
+
+* Check if "cario" has been default bitmapType
+```bash
+/scratch/cqs/shengq2/R-3.5.0/bin/R --vanilla -e "options('bitmapType')" 
+``` 
+
+<hr>
+
+# WSL
+
+## Upgrade R version on WSL
+
+https://stackoverflow.com/questions/54174037/how-to-upgrade-r-version-on-wsl
+
+```bash
+sudo sh -c 'echo "deb https://cloud.r-project.org/bin/linux/ubuntu xenial-cran35/" >> /etc/apt/sources.list'
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E298A3A825C0D65DFD57CBB651716619E084DAB9
+sudo apt-get update
+sudo apt-get install --only-upgrade r-base
+```
+
+<hr>
+
+## Use bbcp to transfer between WSL and ACCRE
+
+pull data from accre to local
+
+```bash
+bbcp -f -z shengq2@cqs3.accre.vanderbilt.edu:/scratch/cqs/softwares/singularity/cqs-rnaseq.simg cqs-rnaseq.simg
+```
+
+push data from local to accre
+
+```bash
+bbcp -f -w 4m --port 5031 -s 16 cqs-rnaseq.simg shengq2@cqs3.accre.vanderbilt.edu:/scratch/cqs/softwares/singularity
+```
+
+<hr>
+
+## Mount windows network drives in WSL
+
+https://www.public-health.uiowa.edu/it/support/kb48568/
+
+Mount Drives in a Persistent Manner
+Ensure the folder exists for the mount target (e.g. /mnt/m)
+Open /etc/fstab and add a line such as the following:
+
+```bash
+M: /mnt/m drvfs defaults 0 0
+```
+
+Reload the fstab file with sudo mount -a
+
+<hr>
+
