@@ -363,7 +363,7 @@ Follow information here: https://divingintogeneticsandgenomics.rbind.io/post/run
 Let's use the code under my folder as an example and you may need to change /scratch/cqs/zhaos/temp to your folder:
 
 ```bash
-cd /scratch/cqs/zhaos/temp/
+ROOT_DIR=/scratch/cqs/zhaos/temp/
 
 if [[ ! -s tmp ]]; then
   mkdir tmp
@@ -377,8 +377,8 @@ if [[ ! -s home ]]; then
   mkdir home
 fi
 
-singularity exec -H /scratch/cqs/shengq2/rstudio/home \
-  --bind=/scratch/,/data,/scratch/cqs/shengq2/rstudio/rstudio-server:/var/run/rstudio-server,/scratch/cqs/shengq2/rstudio/tmp:/tmp/rstudio-server \
+singularity exec -H ${ROOT_DIR}/home \
+  --bind=/scratch/,/data,${ROOT_DIR}/rstudio-server:/var/run/rstudio-server,${ROOT_DIR}/tmp:/tmp/rstudio-server \
   /scratch/cqs_share/softwares/singularity/rstudio.simg \
   env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' \
   rserver --auth-none=0 --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787
