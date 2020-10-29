@@ -372,7 +372,7 @@ Then you will need open a SSH tunnel at your local computer:
 ```bash
 ssh -Nf -l zhaos -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
 ```
-Then you are good to go. Just open https://localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
+Then you are good to go. Just open http://localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
 
 
 # WSL
