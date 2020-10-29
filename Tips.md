@@ -23,6 +23,7 @@
 - [R](#r)
   - [Upgrade packages after install new R](#upgrade-packages-after-install-new-r)
   - [Install R into local folder](#install-r-into-local-folder)
+  - [Using RStudio in ACCRE](#Using-RStudio-in-ACCRE)
 - [WSL](#wsl)
   - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
   - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
@@ -352,6 +353,32 @@ make install
 ``` 
 
 <hr>
+
+## Using RStudio in ACCRE
+
+ACCRE has its own RStudio server service at https://portal.accre.vanderbilt.edu/pun/sys/dashboard/. It is very easy to set up and use. However, it doesn't have a R 4.0 version at this time and has some other minor issues. We can set up and use a RStudio image in ACCRE (for example, cqs1) by ourselves.
+
+Follow information here: https://divingintogeneticsandgenomics.rbind.io/post/run-rstudio-server-with-singularity-on-hpc/  
+
+Let's use the code under my folder as an example and you may need to change /scratch/cqs/zhaos/temp to your folder:
+
+```bash
+cd /scratch/cqs/zhaos/temp/
+
+export LD_LIBRARY_PATH=
+export R_LIBS=/scratch/cqs/zhaos/temp
+export PYTHONPATH=
+export JAVA_HOME=
+
+PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' singularity exec --bind=/scratch/cqs/zhaos/temp/rstudio-server:/var/run/rstudio-server /scratch/cqs_share/softwares/singularity/rstudio.simg rserver --auth-none=0  --auth-pam-helper-path=pam-helper --www-address=127.0.0.1
+```
+
+Then you will need open a SSH tunnel at your local computer:
+```bash
+ssh -Nf -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
+```
+Then you are good to go. Just open localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
+
 
 # WSL
 
