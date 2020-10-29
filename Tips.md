@@ -365,7 +365,20 @@ Let's use the code under my folder as an example and you may need to change /scr
 ```bash
 cd /scratch/cqs/zhaos/temp/
 
-singularity exec -H /scratch/cqs/zhaos/temp/ --bind=/scratch/cqs/zhaos/temp/rstudio-server:/var/run/rstudio-server /scratch/cqs_share/softwares/singularity/rstudio.simg env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' rserver --auth-none=0  --auth-pam-helper-path=pam-helper --www-address=127.0.0.1
+if [[ ! -s tmp ]]; then
+  mkdir tmp
+fi
+
+if [[ ! -s rstudio-server ]]; then
+  mkdir rstudio-server
+fi
+
+if [[ ! -s home ]]; then
+  mkdir home
+fi
+
+singularity exec -H /scratch/cqs/shengq2/rstudio/home --bind=/scratch/,/data,/scratch/cqs/shengq2/rstudio/rstudio-server:/var/run/rstudio-server,/scratch/cqs/shengq2/rstudio/tmp:/tmp/rstudio-server /scratch/cqs_share/softwares/singularity/rstudio.simg env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' rserver --auth-none=0  --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787
+
 ```
 
 Then you will need open a SSH tunnel at your local computer:
