@@ -377,7 +377,11 @@ if [[ ! -s home ]]; then
   mkdir home
 fi
 
-singularity exec -H /scratch/cqs/shengq2/rstudio/home --bind=/scratch/,/data,/scratch/cqs/shengq2/rstudio/rstudio-server:/var/run/rstudio-server,/scratch/cqs/shengq2/rstudio/tmp:/tmp/rstudio-server /scratch/cqs_share/softwares/singularity/rstudio.simg env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' rserver --auth-none=0  --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787
+singularity exec -H /scratch/cqs/shengq2/rstudio/home \
+  --bind=/scratch/,/data,/scratch/cqs/shengq2/rstudio/rstudio-server:/var/run/rstudio-server,/scratch/cqs/shengq2/rstudio/tmp:/tmp/rstudio-server \
+  /scratch/cqs_share/softwares/singularity/rstudio.simg \
+  env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' \
+  rserver --auth-none=0 --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787
 
 ```
 
