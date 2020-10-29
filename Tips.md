@@ -365,19 +365,14 @@ Let's use the code under my folder as an example and you may need to change /scr
 ```bash
 cd /scratch/cqs/zhaos/temp/
 
-export LD_LIBRARY_PATH=
-export R_LIBS=/scratch/cqs/zhaos/temp
-export PYTHONPATH=
-export JAVA_HOME=
-
-PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' singularity exec --bind=/scratch/cqs/zhaos/temp/rstudio-server:/var/run/rstudio-server /scratch/cqs_share/softwares/singularity/rstudio.simg rserver --auth-none=0  --auth-pam-helper-path=pam-helper --www-address=127.0.0.1
+singularity exec -H /scratch/cqs/zhaos/temp/ --bind=/scratch/cqs/zhaos/temp/rstudio-server:/var/run/rstudio-server /scratch/cqs_share/softwares/singularity/rstudio.simg env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' rserver --auth-none=0  --auth-pam-helper-path=pam-helper --www-address=127.0.0.1
 ```
 
 Then you will need open a SSH tunnel at your local computer:
 ```bash
-ssh -Nf -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
+ssh -Nf -l zhaos -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
 ```
-Then you are good to go. Just open localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
+Then you are good to go. Just open [http://localhost:8787](localhost:8787) in web browser and use your ACCRE user name as your name and xyz as password to log in.
 
 
 # WSL
