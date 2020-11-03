@@ -17,13 +17,14 @@
   - [Use gsea command line in windows](#use-gsea-command-line-in-windows)
   - [One line for fastq to fasta](#one-line-for-fastq-to-fasta)
 - [Container](#container)
+  - [Set no interactive in Dockerfile](#set-no-interactive-in-dockerfile)
   - [Move docker image location in window 10](#move-docker-image-location-in-window-10)
   - [Install singularity in WSL](#install-singularity-in-wsl)
   - [Install docker in WSL](#install-docker-in-wsl)
 - [R](#r)
   - [Upgrade packages after install new R](#upgrade-packages-after-install-new-r)
   - [Install R into local folder](#install-r-into-local-folder)
-  - [Using RStudio in ACCRE](#Using-RStudio-in-ACCRE)
+  - [Using RStudio in ACCRE](#using-rstudio-in-accre)
 - [WSL](#wsl)
   - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
   - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
@@ -207,7 +208,29 @@ zcat IP_WT.fastq.gz | paste - - - - | cut -f 1,2 | sed 's/^@/>/' | tr "\t" "\n" 
 
 # Container
 
-<hr>
+## Set no interactive in Dockerfile
+
+When I was installing R in Docker/ubuntu18.04, it ran into waiting model. 
+
+```
+Configuring tzdata
+------------------
+
+Please select the geographic area in which you live. Subsequent configuration
+questions will narrow this down by presenting a list of cities, representing
+the time zones in which they are located.
+
+ 1. Africa      4. Australia  7. Atlantic  10. Pacific  13. Etc
+ 2. America     5. Arctic     8. Europe    11. SystemV
+ 3. Antarctica  6. Asia       9. Indian    12. US
+Geographic area: 
+```
+
+We need to disable the interactive mode first.
+
+```docker
+ARG DEBIAN_FRONTEND=noninteractive
+```
 
 ## Move docker image location in window 10
 
