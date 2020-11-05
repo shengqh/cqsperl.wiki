@@ -25,6 +25,7 @@
   - [Upgrade packages after install new R](#upgrade-packages-after-install-new-r)
   - [Install R into local folder](#install-r-into-local-folder)
   - [Using RStudio in ACCRE](#using-rstudio-in-accre)
+  - [Generate document for R package](#generate-document-for-r-package)
 - [WSL](#wsl)
   - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
   - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
@@ -414,6 +415,11 @@ ssh -Nf -l zhaos -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
 ```
 Then you are good to go. Just open http://localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
 
+## Generate document for R package
+
+```R
+library(devtools);document()
+```
 
 # WSL
 
