@@ -25,6 +25,7 @@
   - [Upgrade packages after install new R](#upgrade-packages-after-install-new-r)
   - [Install R into local folder](#install-r-into-local-folder)
   - [Using RStudio in ACCRE](#using-rstudio-in-accre)
+  - [Debug R in Visual Studio Code](#debug-r-in-visual-studio-code)
   - [Generate document for R package](#generate-document-for-r-package)
 - [WSL](#wsl)
   - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
@@ -414,6 +415,23 @@ Then you will need open a SSH tunnel at your local computer:
 ssh -Nf -l zhaos -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
 ```
 Then you are good to go. Just open http://localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
+
+## Debug R in Visual Studio Code
+
+https://github.com/ManuelHentschel/VSCode-R-Debugger
+
+Visual studio code is a very powerful IDE. I recommend it to every member in our group. In order to debug R code, please follow those steps:
+
+1) Install R package vscDebugger
+
+```R
+BiocManager::install(c('R6', 'jsonlite'))
+BiocManager::install('ManuelHentschel/vscDebugger')
+```
+
+2) Install extension R Debugger
+
+3) Select R Debugger as debugger and run the file
 
 ## Generate document for R package
 
