@@ -181,13 +181,15 @@ performConfig($config);
 ## Use gsea command line in windows
 
 * Download gsea from https://www.gsea-msigdb.org/gsea/index.jsp
-* Choose "GSEA v4.0.3 for Windows", download and install to folder such as C:\tools\GSEA_4.0.3
-* Add C:\tools\GSEA_4.0.3 into your PATH
+* Choose "GSEA v4.1.0 for Windows", download and install to folder such as C:\tools\GSEA_4.1.0
+* Add C:\tools\GSEA_4.1.0 into your PATH
 
-* **REMOVE "start" from gsea-cli.bat**, the result should be look like:
+* **modify gsea-cli.bat**, the result should be look like:
 
 ```bash
-%JAVA_CMD% -showversion --module-path=%BatchPath%\modules
+cd C:\Tools\GSEA_4.1.0
+
+C:\Tools\GSEA_4.1.0\jdk-11\bin\javaw -showversion --module-path=modules -Xmx4g -Djava.awt.headless=true @gsea.args --patch-module=jide.common=lib\jide-components-3.7.4.jar;lib\jide-dock-3.7.4.jar;lib\jide-grids-3.7.4.jar --module=org.gsea_msigdb.gsea/xapps.gsea.CLI  %*
 ```
 
 rather than
