@@ -31,6 +31,7 @@
   - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
   - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
   - [Mount windows network drives in WSL](#mount-windows-network-drives-in-wsl)
+  - [Move docker desktop data out of system drive](#move-docker-desktop-data-out-of-system-drive)
 
 <hr>
 
@@ -488,3 +489,6 @@ Reload the fstab file with sudo mount -a
 
 <hr>
 
+## Move docker desktop data out of system drive
+
+https://dev.to/kimcuonthenet/move-docker-desktop-data-distro-out-of-system-drive-4cg2
