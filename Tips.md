@@ -326,38 +326,37 @@ BiocManager::install(rownames(oldpkgs),lib="/scratch/cqs/shengq2/Rlibrary")
 * Make sure a few packages are available. In our cluster system, I load them by:
 
 ```bash
-module load X11/.20160819
-module load cairo/.1.14.6
-module load Pango/.1.40.3
+module load X11/.20190311
+module load cairo/.1.16.0
 ```
 
 * Install bzip2 from source:
 
 ```bash
-wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+wget https://newcontinuum.dl.sourceforge.net/project/bzip2/bzip2-1.0.6.tar.gz
 tar -xzvf bzip2-1.0.6.tar.gz
 cd bzip2-1.0.6
 make -f Makefile-libbz2_so
 make clean
 sed -i 's/CC=gcc/CC=gcc -fPIC/g' Makefile
 make 
-make install PREFIX=/scratch/cqs/shengq2/local 
+make install PREFIX=/data/cqs/softwares/local
 ```
 
 * Install pcre
 ```bash
-wget https://ftp.pcre.org/pub/pcre/pcre-8.40.tar.gz
-tar -xzvf pcre-8.40.tar.gz
-cd pcre-8.40
-./configure  --prefix=/scratch/cqs/shengq2/local  --enable-utf8
+wget https://ftp.pcre.org/pub/pcre/pcre-8.44.zip
+unzip pcre-8.44.zip
+cd pcre-8.44
+./configure  --prefix=/data/cqs/softwares/local  --enable-utf8
 make -j3
 make install
 ```
 
 * Prepare R
 ```bash
-RVER="3.5.0"
-wget https://cloud.r-project.org/src/base/R-3/R-${RVER}.tar.gz
+RVER="4.0.4"
+wget https://cloud.r-project.org/src/base/R-4/R-${RVER}.tar.gz
 tar -xzvf  R-${RVER}.tar.gz
 cd R-${RVER}
 ./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/scratch/cqs/shengq2/R-${RVER} LDFLAGS="-L/scratch/cqs/shengq2/local/lib -fPIC"
