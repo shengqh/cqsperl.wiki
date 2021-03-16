@@ -21,6 +21,7 @@
   - [Move docker image location in window 10](#move-docker-image-location-in-window-10)
   - [Install singularity in WSL](#install-singularity-in-wsl)
   - [Install docker in WSL](#install-docker-in-wsl)
+  - [Install automake and autoconf](#install-automake-and-autoconf)
 - [R](#r)
   - [Upgrade packages after install new R](#upgrade-packages-after-install-new-r)
   - [Install R into local folder](#install-r-into-local-folder)
@@ -299,6 +300,31 @@ In wsl, run command before you push docker image to docker hub.
 docker login
 ```
 
+## Install automake and autoconf
+
+```bash
+wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz 
+tar xf autoconf*
+cd autoconf-2.69
+sh configure --prefix /data/cqs/softwares/local
+make install
+cd ..
+
+wget http://ftp.gnu.org/gnu/automake/automake-1.15.tar.gz
+tar xf automake*
+cd automake-1.15
+sh configure --prefix /data/cqs/softwares/local
+make install
+cd ..
+
+wget http://mirror.jre655.com/GNU/libtool/libtool-2.4.6.tar.gz
+tar xf libtool*
+cd libtool-2.4.6
+sh configure --prefix /data/cqs/softwares/local
+make install
+cd ..
+```
+
 <hr>
 
 # R
@@ -345,9 +371,9 @@ make install PREFIX=/data/cqs/softwares/local
 
 * Install pcre
 ```bash
-wget https://ftp.pcre.org/pub/pcre/pcre-8.44.zip
-unzip pcre-8.44.zip
-cd pcre-8.44
+wget https://ftp.pcre.org/pub/pcre/pcre2-10.36.zip
+unzip pcre2-10.36.zip
+cd pcre2-10.36
 ./configure  --prefix=/data/cqs/softwares/local  --enable-utf8
 make -j3
 make install
@@ -355,14 +381,14 @@ make install
 
 * Prepare R
 ```bash
-RVER="4.0.4"
+RVER="4.0.3"
 wget https://cloud.r-project.org/src/base/R-4/R-${RVER}.tar.gz
 tar -xzvf  R-${RVER}.tar.gz
 cd R-${RVER}
-./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/scratch/cqs/shengq2/R-${RVER} LDFLAGS="-L/scratch/cqs/shengq2/local/lib -fPIC"
+./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/data/cqs/softwares/R-${RVER} LDFLAGS="-L/data/cqs/softwares/local/lib -fPIC"
 ```
 
-The key is to include LDFLAGS="-L/scratch/cqs/shengq2/local/lib -fPIC", otherwise it will be failed:
+The key is to include LDFLAGS="-L/data/cqs/softwares/local/lib -fPIC", otherwise it will be failed:
 ```bash
 checking if bzip2 version >= 1.0.6... no
 checking whether bzip2 support suffices... configure: error: bzip2 library and headers are required
