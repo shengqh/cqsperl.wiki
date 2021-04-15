@@ -16,6 +16,7 @@
   - [Fastq-dump error on restricted SRA files](#fastq-dump-error-on-restricted-sra-files)
   - [Use gsea command line in windows](#use-gsea-command-line-in-windows)
   - [One line for fastq to fasta](#one-line-for-fastq-to-fasta)
+  - [Low coverage WGS, GLIMPSE, Nature Genetics]
 - [Container](#container)
   - [Set no interactive in Dockerfile](#set-no-interactive-in-dockerfile)
   - [Move docker image location in window 10](#move-docker-image-location-in-window-10)
