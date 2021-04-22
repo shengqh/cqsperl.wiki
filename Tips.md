@@ -109,7 +109,7 @@ mget *
 mget can't download folders. Can also use mirror instead.
 
 ```bash
-mirror
+mirror --ignore-time
 ```
 
 Quit lftp
