@@ -34,6 +34,9 @@
   - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
   - [Mount windows network drives in WSL](#mount-windows-network-drives-in-wsl)
   - [Move docker desktop data out of system drive](#move-docker-desktop-data-out-of-system-drive)
+- [Windows](#windows)
+  - [Mapping network drive with another user](#mapping-network-drive-with-another-user)
+
 
 <hr>
 
@@ -518,3 +521,11 @@ Reload the fstab file with sudo mount -a
 ## Move docker desktop data out of system drive
 
 https://dev.to/kimcuonthenet/move-docker-desktop-data-distro-out-of-system-drive-4cg2
+
+# Windows
+
+## Mapping network drive with another user
+
+```
+net use I: \\vu1file.it.vanderbilt.edu\mpb\Hasty-temp /USER:vanderbilt\shengq1 PASSWORD /PERSISTENT:YES
+```
