@@ -120,6 +120,11 @@ Quit lftp
 quit
 ```
 
+or use duck
+```bash
+duck --download ftps://shredder.file.vumc.org/ . -u Stein_6130 -p PASSWORD -e compare
+```
+
 <hr>
 
 ## Share folder to another people
