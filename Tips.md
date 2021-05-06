@@ -11,6 +11,7 @@
   - [Share folder to another people](#share-folder-to-another-people)
   - [cd into a directory with this name "-2" (starting with the hyphen)](#cd-into-a-directory-with-this-name--2-starting-with-the-hyphen)
   - ['PosixPath' object has no attribute 'read_text'](#posixpath-object-has-no-attribute-read_text)
+  - [Create temp folder](#create-temp-folder)
 - [Bioinformatics](#bioinformatics)
   - [Download public SRA data](#download-public-sra-data)
   - [Fastq-dump error on restricted SRA files](#fastq-dump-error-on-restricted-sra-files)
@@ -161,6 +162,12 @@ After some research, I believed that I installed wrong pathlib library in my own
 
 ```bash
 pip3 uninstall pathlib
+```
+
+## Create temp folder
+
+```bash
+tmp_dir=$(mktemp -d -t ci-$(date +%Y-%m-%d-%H-%M-%S)-XXXXXXXXXX)
 ```
 
 # Bioinformatics
