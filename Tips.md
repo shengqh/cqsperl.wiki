@@ -12,6 +12,7 @@
   - [cd into a directory with this name "-2" (starting with the hyphen)](#cd-into-a-directory-with-this-name--2-starting-with-the-hyphen)
   - ['PosixPath' object has no attribute 'read_text'](#posixpath-object-has-no-attribute-read_text)
   - [Create temp folder](#create-temp-folder)
+  - [Find all R packages](#find-all-r-packages)
 - [Bioinformatics](#bioinformatics)
   - [Download public SRA data](#download-public-sra-data)
   - [Fastq-dump error on restricted SRA files](#fastq-dump-error-on-restricted-sra-files)
@@ -168,6 +169,12 @@ pip3 uninstall pathlib
 
 ```bash
 tmp_dir=$(mktemp -d -t ci-$(date +%Y-%m-%d-%H-%M-%S)-XXXXXXXXXX)
+```
+
+## Find all R packages
+
+```bash
+grep --include=\*.{r,Rmd} -r . -e 'library(' | cut -d ':' -f 2 | grep -v '^#' | sed 's/ //g' | sed 's/"//g' | sed $'s/\r$//' | sort | uniq
 ```
 
 # Bioinformatics
