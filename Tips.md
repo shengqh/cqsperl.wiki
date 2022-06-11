@@ -356,16 +356,12 @@ cd ..
 
 * Rename old library folder to Rlibrary_old
 
-* List all packaged installed 
+* List all packaged installed then install new packages to new folder by BioConductor
 ```R
-oldpkgs=installed.packages(lib.loc="/scratch/cqs/shengq2/Rlibrary_old")
-```
-
-* Install new packages to new folder by BioConductor
-```R
+oldpkgs=installed.packages(lib.loc="/data/h_vangard_1/shengq2/rlib4.1")
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
-BiocManager::install(rownames(oldpkgs),lib="/scratch/cqs/shengq2/Rlibrary")
+BiocManager::install(rownames(oldpkgs),lib="/data/h_vangard_1/shengq2/rlib4.2")
 ```
 
 <hr>
