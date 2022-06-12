@@ -380,6 +380,34 @@ module load XZ/.5.2.5
 module load OpenBLAS/0.3.12
 ```
 
+* Install txtinfo
+
+When compiling the R, it threw warning "you cannot build info or HTML versions of the R manuals". We need to install txtinfo manually.
+
+```bash
+wget https://ftp.gnu.org/gnu/texinfo/texinfo-6.8.tar.gz
+tar -xzvf texinfo-6.8.tar.gz
+cd texinfo-6.8
+./configure --prefix=/data/cqs/softwares/local/
+make
+make install
+```
+
+* Install jpeg
+
+Even I loaded the jpeg module, after install R successfully, it cannot generate png file successfully. The error is:
+libjpeg.so.9: cannot open shared object file: No such file or directory. So we will need to install jpeg library manually.
+
+```bash
+wget https://www.ijg.org/files/jpegsrc.v9e.tar.gz
+tar -xzvf jpegsrc.v9e.tar.gz
+cd jpeg
+cd jpeg-9e/
+./configure --prefix=/data/cqs/softwares/local/
+make
+make install
+```
+
 * Prepare R
 ```bash
 RVER="4.2.0"
