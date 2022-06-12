@@ -359,9 +359,18 @@ cd ..
 * List all packaged installed then install new packages to new folder by BioConductor
 ```R
 oldpkgs=installed.packages(lib.loc="/data/h_vangard_1/shengq2/rlib4.1")
+new.lib.loc="/data/h_vangard_1/shengq2/rlib4.2"
+
 if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install(rownames(oldpkgs),lib="/data/h_vangard_1/shengq2/rlib4.2")
+  install.packages("BiocManager",lib=new.lib.loc)
+
+newpkgs=installed.packages(lib.loc=new.lib.loc)
+
+for(oldpkg in rownames(oldpkgs)){
+  if(!(oldpkg %in% rownames(newpkgs))){
+    BiocManager::install(oldpkg,lib=new.lib.loc)
+  }
+}
 ```
 
 <hr>
