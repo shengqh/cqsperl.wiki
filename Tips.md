@@ -371,57 +371,29 @@ BiocManager::install(rownames(oldpkgs),lib="/data/h_vangard_1/shengq2/rlib4.2")
 * Make sure a few packages are available. In our cluster system, I load them by:
 
 ```bash
-module load X11/.20190311
+module load GCC/10.2.0
+module load X11/.20201008
 module load cairo/.1.16.0
-```
-
-* Install bzip2 from source:
-
-```bash
-wget https://newcontinuum.dl.sourceforge.net/project/bzip2/bzip2-1.0.6.tar.gz
-tar -xzvf bzip2-1.0.6.tar.gz
-cd bzip2-1.0.6
-make -f Makefile-libbz2_so
-make clean
-sed -i 's/CC=gcc/CC=gcc -fPIC/g' Makefile
-make 
-make install PREFIX=/data/cqs/softwares/local
-```
-
-* Install pcre
-```bash
-wget https://ftp.pcre.org/pub/pcre/pcre2-10.36.zip
-unzip pcre2-10.36.zip
-cd pcre2-10.36
-./configure  --prefix=/data/cqs/softwares/local  --enable-utf8
-make -j3
-make install
+module load libreadline/.8.0
+module load PCRE2/.10.35
+module load XZ/.5.2.5
+module load OpenBLAS/0.3.12
 ```
 
 * Prepare R
 ```bash
-RVER="4.0.3"
+RVER="4.2.0"
 wget https://cloud.r-project.org/src/base/R-4/R-${RVER}.tar.gz
 tar -xzvf  R-${RVER}.tar.gz
 cd R-${RVER}
-./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/data/cqs/softwares/R-${RVER} LDFLAGS="-L/data/cqs/softwares/local/lib -fPIC"
-```
-
-The key is to include LDFLAGS="-L/data/cqs/softwares/local/lib -fPIC", otherwise it will be failed:
-```bash
-checking if bzip2 version >= 1.0.6... no
-checking whether bzip2 support suffices... configure: error: bzip2 library and headers are required
-```
-
-* Compile and intall R
-```bash
+./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/data/cqs/softwares/R-${RVER} LDFLAGS="-fPIC"
 make
 make install
 ```
 
 * Check if "cario" has been default bitmapType
 ```bash
-/scratch/cqs/shengq2/R-3.5.0/bin/R --vanilla -e "options('bitmapType')" 
+/scratch/cqs/shengq2/R-4.2.0/bin/R --vanilla -e "options('bitmapType')" 
 ``` 
 
 <hr>
