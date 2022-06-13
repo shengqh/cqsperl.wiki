@@ -364,13 +364,13 @@ new.lib.loc="/data/h_vangard_1/shengq2/rlib4.2"
 if (!requireNamespace("BiocManager", quietly = TRUE))
   install.packages("BiocManager",lib=new.lib.loc)
 
-newpkgs=installed.packages(lib.loc=new.lib.loc)
-
 for(oldpkg in rownames(oldpkgs)){
+  newpkgs=installed.packages(lib.loc=new.lib.loc)
   if(!(oldpkg %in% rownames(newpkgs))){
     BiocManager::install(oldpkg,lib=new.lib.loc)
   }
 }
+
 ```
 
 <hr>
