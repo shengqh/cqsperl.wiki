@@ -358,15 +358,18 @@ cd ..
 
 * List all packaged installed then install new packages to new folder by BioConductor
 ```R
-oldpkgs=installed.packages(lib.loc="/data/h_vangard_1/shengq2/rlib4.1")
+oldpkgs=rownames(installed.packages(lib.loc="/data/h_vangard_1/shengq2/rlib4.1"))
 new.lib.loc="/data/h_vangard_1/shengq2/rlib4.2"
 
 if (!requireNamespace("BiocManager", quietly = TRUE))
   install.packages("BiocManager",lib=new.lib.loc)
 
-for(oldpkg in rownames(oldpkgs)){
-  newpkgs=installed.packages(lib.loc=new.lib.loc)
-  if(!(oldpkg %in% rownames(newpkgs))){
+newpkgs=rownames(installed.packages(lib.loc=new.lib.loc))
+misspkgs=oldpkgs[!(oldpkgs %in% newpkgs)]
+
+for(oldpkg in misspkgs){
+  newpkgs=rownames(installed.packages(lib.loc=new.lib.loc))
+  if(!(oldpkg %in% newpkgs)){
     BiocManager::install(oldpkg,lib=new.lib.loc)
   }
 }
@@ -388,20 +391,6 @@ module load PCRE2/.10.35
 module load XZ/.5.2.5
 module load OpenBLAS/0.3.12
 ```
-
-* Install txtinfo
-
-When compiling the R, it threw warning "you cannot build info or HTML versions of the R manuals". We need to install txtinfo manually.
-
-```bash
-wget https://ftp.gnu.org/gnu/texinfo/texinfo-6.8.tar.gz
-tar -xzvf texinfo-6.8.tar.gz
-cd texinfo-6.8
-./configure --prefix=/data/cqs/softwares/local/
-make
-make install
-```
-
 * Install jpeg
 
 Even I loaded the jpeg module, after install R successfully, it cannot generate png file successfully. The error is:
@@ -423,7 +412,7 @@ RVER="4.2.0"
 wget https://cloud.r-project.org/src/base/R-4/R-${RVER}.tar.gz
 tar -xzvf  R-${RVER}.tar.gz
 cd R-${RVER}
-./configure --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo  --enable-R-shlib  --enable-R-static-lib --prefix=/data/cqs/softwares/R-${RVER} LDFLAGS="-fPIC"
+./configure --with-ICU --with-jpeglib --with-libpng --with-lapack --with-blas --with-tcltk --with-recommended-packages --enable-R-profiling --enable-memory-profiling --with-cairo --prefix=/data/cqs/softwares/R-4.2.0 LDFLAGS="-I/data/cqs/softwares/local/include -L/data/cqs/softwares/local/lib -fPIC" --enable-R-static-lib
 make
 make install
 ```
