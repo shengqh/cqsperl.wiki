@@ -31,6 +31,7 @@
   - [Using RStudio in ACCRE](#using-rstudio-in-accre)
   - [Debug R in Visual Studio Code](#debug-r-in-visual-studio-code)
   - [Generate document for R package](#generate-document-for-r-package)
+  - [R X11 vsc](#r-x11-vsc)
 - [WSL](#wsl)
   - [Upgrade R version on WSL](#upgrade-r-version-on-wsl)
   - [Use bbcp to transfer between WSL and ACCRE](#use-bbcp-to-transfer-between-wsl-and-accre)
@@ -483,6 +484,23 @@ BiocManager::install('ManuelHentschel/vscDebugger')
 ```R
 library(devtools);document()
 ```
+## R X11 vsc
+
+1) setup vsc .ssh config
+
+```
+Host cqs4.accre.vanderbilt.edu
+  HostName cqs4.accre.vanderbilt.edu
+  User shengq2
+  IdentityFile \XXXXXX\id_rsa
+  ForwardAgent yes
+  ForwardX11 yes
+  ForwardX11Trusted yes  
+```
+
+2) install VcXsrv, start VcXsrv
+
+3) Add variable DISPLAY=localhost:0.0 in windows
 
 # WSL
 
