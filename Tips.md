@@ -132,6 +132,8 @@ duck --download ftps://shredder.file.vumc.org/ . -u Stein_6130 -p PASSWORD -e co
 
 ## Share folder to another people
 
+Share whole folder with another user.
+
 ```bash
 setfacl -m u:zhaos:rwx test_permission/
 
@@ -140,6 +142,19 @@ getfacl test_permission/
 setfacl -R -m g:test_group:rwx test_permission/
 
 getfacl test_permission/
+```
+
+Share sub folder with another user but not parent folder. You will need to assign execution permission to the user on parent folder but read+execution permission on sub-folder.
+
+```bash
+setfacl -m u:zhaos:--x parent_folder/
+setfacl -R -m u:zhaos:r-x parent_folder/sub_folder
+
+setfacl -m g:test_group:--x test_permission/
+setfacl -R -m g:test_group:r-x parent_folder/sub_folder
+
+getfacl parent_folder/
+getfacl parent_folder/sub_folder
 ```
 
 <hr>
