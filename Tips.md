@@ -449,25 +449,20 @@ Follow information here: https://divingintogeneticsandgenomics.rbind.io/post/run
 Let's use the code under my folder as an example and you may need to change /scratch/cqs/zhaos/temp to your folder:
 
 ```bash
-ROOT_DIR=/scratch/cqs/zhaos/temp/
+ROOT_DIR=/scratch/cqs/shengq2/temp/
 
-if [[ ! -s tmp ]]; then
-  mkdir tmp
-fi
+cd $ROOT_DIR
+mkdir -p tmp
+mkdir -p run
+mkdir -p lib
+mkdir -p home
 
-if [[ ! -s rstudio-server ]]; then
-  mkdir rstudio-server
-fi
-
-if [[ ! -s home ]]; then
-  mkdir home
-fi
 
 singularity exec -H ${ROOT_DIR}/home \
-  --bind=/scratch/,/data,${ROOT_DIR}/rstudio-server:/var/run/rstudio-server,${ROOT_DIR}/tmp:/tmp/rstudio-server \
-  /scratch/cqs_share/softwares/singularity/rstudio.simg \
+  --bind=/scratch/,/data,${ROOT_DIR}/run:/var/run/rstudio-server,${ROOT_DIR}/lib:/var/lib/rstudio-server,${ROOT_DIR}/tmp:/tmp/rstudio-server \
+  /data/cqs/softwares/singularity/rstudio.4.2.2.sif \
   env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' \
-  rserver --auth-none=0 --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787
+  rserver --auth-none=0 --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787 --server-user shengq2
 
 ```
 
