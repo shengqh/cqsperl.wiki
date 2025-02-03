@@ -462,15 +462,18 @@ singularity exec -H ${ROOT_DIR}/home \
   --bind=/scratch/,/data,${ROOT_DIR}/run:/var/run/rstudio-server,${ROOT_DIR}/lib:/var/lib/rstudio-server,${ROOT_DIR}/tmp:/tmp/rstudio-server \
   /data/cqs/softwares/singularity/rstudio.4.2.2.sif \
   env PASSWORD='xyz' RSTUDIO_SESSION_TIMEOUT='0' \
-  rserver --auth-none=0 --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787 --server-user shengq2
+  rserver --auth-none=0 --auth-pam-helper-path=pam-helper --www-address=127.0.0.1 --www-port=8787 --server-user YOUR_ACCRE_USERID
 
 ```
 
 Then you will need open a SSH tunnel at your local computer:
 ```bash
-ssh -Nf -l zhaos -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
+ssh -Nf -l YOUR_ACCRE_USERID -L 8787:localhost:8787 cqs1.accre.vanderbilt.edu
 ```
-Then you are good to go. Just open http://localhost:8787 in web browser and use your ACCRE user name as your name and xyz as password to log in.
+
+You will need to input your ACCRE password.
+
+Now open http://localhost:8787 in web browser and use your YOUR_ACCRE_USERID as user name and xyz as password to log in.
 
 ## Debug R in Visual Studio Code
 
@@ -511,6 +514,37 @@ Host cqs4.accre.vanderbilt.edu
 2) install VcXsrv, start VcXsrv
 
 3) Add variable DISPLAY=localhost:0.0 in windows
+
+4) If R in VSC doesn't recognize X11, create .Rprofile in your home folder of remote server with following line. Change "11.0" to whatever it works in terminal. 
+
+```
+Sys.setenv(DISPLAY="localhost:11.0")
+```
+
+## Use R in singularity for VSC
+
+Save the following script as R and put into your path. Replace $mybinds to your binding paths.
+
+--env DISPLAY="localhost:11.0" is essential for display figure in your local computer through X11.
+
+```
+#!/bin/bash
+
+source /data/cqs/softwares/cqsperl/scripts/binds.sh
+
+rimg=/data/cqs/softwares/singularity/cqs_bioconductor.3_19_R_4_4_1.20250122.sif
+
+rver=$(singularity exec -c -e -B $mybinds $rimg R --version | awk 'NR==1{match($3, /^[0-9]+\.[0-9]+/, v); print v[0]}')
+
+rlib=/nobackup/h_cqs/rlibs_$rver/$USER
+
+mkdir -p $rlib
+
+singularity exec -c -e -B $mybinds --pwd $(pwd) \
+    --env R_LIBS="$rlib" \
+    --env DISPLAY="localhost:11.0" \
+    $rimg R "$@"
+```
 
 # WSL
 
