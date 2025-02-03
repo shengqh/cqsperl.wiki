@@ -515,7 +515,7 @@ Host cqs4.accre.vanderbilt.edu
 
 3) Add variable DISPLAY=localhost:0.0 in windows
 
-4) If R in VSC doesn't recognize X11, create .Rprofile in your home folder of remote server with following line. Change "11.0" to whatever it works in terminal. 
+4) If R in VSC doesn't recognize the X11 (running X11 function will complain DISPLAY is ""), create .Rprofile in your home folder of remote server with following line. Change "11.0" to whatever it works in terminal (test by running xclock, if it works, echo $DISPLAY to get worked one).
 
 ```
 Sys.setenv(DISPLAY="localhost:11.0")
